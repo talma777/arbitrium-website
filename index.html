@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Arbitrium – Plataforma de Arbitraje Profesional con Compliance y Escalabilidad</title>
+    <meta name="description" content="Arbitrium es la primera plataforma de arbitraje para profesionales en Argentina. Ofrecemos una wallet multi-moneda con compliance regulatorio (BCRA/UIF), respaldo institucional y escalabilidad regional.">
+    <meta name="keywords" content="arbitraje financiero, arbitrajistas profesionales, compliance, kyc, kyb, wallet multi-moneda, pesos argentinos, fiat, cripto, argentina, latam">
+    <meta name="author" content="Arbitrium">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="./">
+    <meta name="theme-color" content="#3AB795">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="./">
+    <meta property="og:title" content="Arbitrium – Plataforma de Arbitraje Profesional con Compliance">
+    <meta property="og:description" content="La primera plataforma concebida exclusivamente para arbitrajistas profesionales. Transparencia, compliance y escalabilidad regional.">
+    <meta property="og:image" content="./assets/images/og-image.png">
+    <meta property="og:site_name" content="Arbitrium">
+    <meta property="og:locale" content="es_ES">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="./">
+    <meta property="twitter:title" content="Arbitrium – Plataforma de Arbitraje Profesional con Compliance">
+    <meta property="twitter:description" content="La primera plataforma concebida exclusivamente para arbitrajistas profesionales. Transparencia, compliance y escalabilidad regional.">
+    <meta property="twitter:image" content="./assets/images/og-image.png">
+    <link rel="icon" type="image/png" href="./assets/images/favicon.png?v=1.01">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --primary-color: #3AB795;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #000000;
+            color: #F5F5F5;
+            transition: padding-top 0.35s ease-in-out; /* Transición suave para el padding */
+        }
+        h1, h2, h3 {
+            font-family: 'Roboto', sans-serif;
+        }
+        .bg-custom-black {
+            background-color: #050505;
+        }
+        
+        .bg-section-alt {
+            background-color: #0A0A0A; /* Tono gris oscuro para mejorar contraste en móvil */
+            background-image: radial-gradient(circle at 50% 0, rgba(255, 255, 255, 0.02), transparent 50%);
+        }
+
+        #inicio.scroll-section {
+            min-height: 100vh; /* Asegura que la sección ocupe al menos toda la altura de la pantalla. */
+            display: flex; /* Habilita flexbox para centrar el contenido. */
+            flex-direction: column;
+            justify-content: center; /* Centra el contenido verticalmente. */
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(58, 183, 149, 0.2), 0 0 25px rgba(58, 183, 149, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(58, 183, 149, 0.4), 0 0 40px rgba(58, 183, 149, 0.5);
+            }
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #000000;
+            font-weight: 600;
+            animation: pulse-glow 3s infinite;
+            box-shadow: 0 0 15px rgba(58, 183, 149, 0.4), 0 0 25px rgba(58, 183, 149, 0.3);
+            transition: background-color 0.3s, box-shadow 0.3s, opacity 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #2e9a7e;
+            box-shadow: 0 0 25px rgba(58, 183, 149, 0.4), 0 0 40px rgba(58, 183, 149, 0.5);
+        }
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            animation: none;
+        }
+        .nav-link {
+            transition: color 0.1s, background-color 0.1s;
+        }
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+        .nav-active {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+            padding-top: 0.5rem !important;
+            padding-bottom: 0.5rem !important;
+            border-radius: 9999px !important;
+        }
+        #wave-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.4;
+        }
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        .btn:hover .arrow-icon {
+            transform: translateX(4px);
+        }
+        .arrow-icon {
+            transition: transform 0.3s;
+        }
+        .icon-canvas {
+            width: 250px;
+            height: 250px;
+            cursor: grab;
+        }
+        [data-animate] {
+            opacity: 0;
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        [data-animate="fade-up"] {
+            transform: translateY(40px);
+        }
+        [data-animate="fade-in"] {
+             transform: scale(0.95);
+        }
+        [data-animate].animated {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .background-lights {
+            position: fixed;
+            top: -15vh;
+            left: -15vw;
+            width: 130vw;
+            height: 130vh;
+            z-index: -1;
+            pointer-events: none;
+            background: radial-gradient(circle at 10% 20%, rgba(58, 183, 149, 0.12), transparent 35%),
+                        radial-gradient(circle at 80% 90%, rgba(58, 183, 149, 0.08), transparent 45%),
+                        radial-gradient(circle at 50% 50%, rgba(58, 183, 149, 0.06), transparent 55%);
+            animation: moveLights 20s linear infinite alternate;
+        }
+        
+        .margin-div-hero-pc{
+            position:relative; margin-top: -120px;
+        }
+
+        @media (max-width: 768px) {
+            .background-lights {
+                background: radial-gradient(circle at 10% 20%, rgba(58, 183, 149, 0.25), transparent 30%),
+                            radial-gradient(circle at 80% 90%, rgba(58, 183, 149, 0.18), transparent 40%),
+                            radial-gradient(circle at 50% 50%, rgba(58, 183, 149, 0.15), transparent 50%);
+            }
+
+            .hero-margin{
+                margin-top: -18%;
+            }
+
+            .margin-div-hero-pc{
+                position:relative; margin-top: 0px;
+            }
+
+        }
+
+        @keyframes moveLights {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(10vw, 15vh) scale(1.2);
+            }
+        }
+        
+        .navbar-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(5, 5, 5, 0.85);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            animation: slideDown 0.35s ease-in-out;
+            z-index: 50;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        #header-logo {
+            transition: opacity 0.35s ease-in-out;
+        }
+
+        @media (max-width: 767px) {
+            header:not(.navbar-fixed) #header-logo {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+
+        .swal2-popup {
+            border: 2px solid var(--primary-color);
+        }
+
+        /* INICIO: AJUSTE MARGEN Y VISIBILIDAD #quienes-somos */
+        #quienes-somos {
+            position: relative;
+            margin-top: -120px; /* Margen negativo para superponer ligeramente a la sección hero en escritorio */
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        #quienes-somos.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Ajuste general para móviles */
+        @media (max-width: 768px) {
+            #quienes-somos {
+                margin-top: -15vh;
+            }
+        }
+
+        /* Ajuste para móviles con menos altura de pantalla */
+        @media (max-width: 768px) and (max-height: 700px) {
+            #quienes-somos {
+                margin-top: 0vh; /* menos margen para pantallas bajas */
+            }
+        }
+
+        /* Ajuste para pantallas todavía más chicas (ej: Note 3 ~640px alto) */
+        @media (max-width: 768px) and (max-height: 600px) {
+            #quienes-somos {
+                margin-top: 0vh;
+            }
+        }
+
+    </style>
+</head>
+<body class="bg-black">
+
+    <div class="background-lights"></div>
+
+    <header class="z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="relative flex items-center justify-end md:justify-between">
+                <a href="#inicio" id="header-logo" class="absolute left-1/2 -translate-x-1/2 md:static md:left-auto md:translate-x-0">
+                    <picture>
+                        <source media="(max-width: 767px)" srcset="./assets/images/logo_texto.svg?v=1.013">
+                        <img src="./assets/images/logo_texto.svg?v=1.013" alt="Logo de Arbitrium" class="w-40 md:w-56 ">
+                    </picture>
+                </a>
+                <nav class="hidden md:flex items-center space-x-6 text-sm">
+                    <a href="#inicio" class="nav-link bg-white/10 px-4 py-2 rounded-full">Inicio</a>
+                    <a href="#quienes-somos" class="nav-link text-gray-300">Quiénes somos</a>
+                    <a href="#que-hacemos" class="nav-link text-gray-300">Qué hacemos</a>
+                    <a href="#ventajas" class="nav-link text-gray-300">Por qué nosotros</a>
+                    <a href="#caracteristicas" class="nav-link text-gray-300">Características</a>
+                    <a href="#workflow" class="nav-link text-gray-300">Cómo funciona</a>
+                </nav>
+                <div>
+                    <a href="#contacto" class="hidden sm:inline-block bg-[var(--primary-color)] text-white text-sm font-semibold px-5 py-2 rounded-full hover:bg-[#2e9a7e] transition shadow-lg shadow-green-500/20 whitespace-nowrap">Solicitar acceso</a>
+                    <button id="menu-btn" class="md:hidden text-white z-50 relative">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div id="inicio" class="scroll-section relative overflow-hidden hero-margin" >
+        <canvas id="wave-canvas"></canvas>
+        <div class="content-wrapper">
+            <main class="container mx-auto px-6 text-center" >
+                <div class="max-w-4xl mx-auto margin-div-hero-pc" data-animate="fade-up" >
+                    <img src="./assets/images/logo.svg" alt="Logo de Arbitrium" class="h-32 mb-8 mx-auto" >
+                    <img src="./assets/images/logo_texto.svg" alt="Logo de Arbitrium" class="h-8 mx-auto">
+                    <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--primary-color)] leading-tight mt-2" >
+                        <span class="text-white">Plataforma de Arbitraje</span> 
+                    </h1>
+                    <p class="mt-6 text-gray-300 max-w-2xl mx-auto text-xl ">
+                        La primera plataforma concebida exclusivamente para <span class="text-gray-200 font-semibold">arbitrajistas profesionales</span>. <span class="text-gray-200 font-semibold">Transparencia, compliance y escalabilidad regional.</span>
+                    </p>
+                    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#contacto" class="btn btn-primary text-xl lg:text-xl font-semibold text-white px-8 py-3 rounded-full flex items-center space-x-2 w-full sm:w-auto justify-center">
+                            <span>Comenzá ahora</span>
+                            <i class="fas fa-arrow-right arrow-icon"></i>
+                        </a>
+                        <a href="#contacto" class="btn text-white font-semibold text-xl lg:text-xl flex items-center space-x-2 w-full sm:w-auto justify-center hover:text-gray-300">
+                            <span>Solicitar acceso</span>
+                             <i class="fas fa-chevron-right arrow-icon text-[var(--primary-color)]"></i>
+                        </a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <section id="quienes-somos" class="scroll-section py-16 overflow-hidden ">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div data-animate="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold">Quiénes <span class="text-[var(--primary-color)]">somos</span></h2>
+                    <p class="mt-6 text-gray-400">
+                        En Arbitrium reunimos a un equipo de especialistas en <span class="text-gray-200 font-semibold">arbitraje financiero, compliance regulatorio y desarrollo tecnológico.</span>
+                    </p>
+                    <p class="mt-4 text-gray-400">
+                        Nuestro objetivo es crear un entorno <span class="text-gray-200 font-semibold">seguro, transparente y eficiente</span> para que arbitrajistas profesionales puedan operar sin fricciones y con respaldo institucional.
+                    </p>
+                    <p class="mt-4 text-gray-400">
+                        Nacimos en Argentina, con la visión de expandirnos a toda América, llevando un estándar internacional en materia de cumplimiento, validación de fondos y soporte operativo.
+                    </p>
+                </div>
+                <div class="block relative h-64 md:h-80 rounded-lg overflow-hidden" data-animate="fade-in">
+                    <video class="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover -translate-x-1/2 -translate-y-1/2" autoplay loop muted playsinline>
+                        <source src="./assets/videos/video_1.mp4" type="video/mp4">
+                        Tu navegador no soporta la etiqueta de video.
+                    </video>
+                </div>
+            </div>
+            <div class="mt-16 text-center" data-animate="fade-up">
+                <a href="#contacto" class="btn btn-primary inline-flex items-center space-x-2 text-base md:text-lg font-semibold text-white px-8 py-3 rounded-full">
+                    <span>Potenciá tu operatoria</span>
+                    <i class="fas fa-arrow-right arrow-icon"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="que-hacemos" class="scroll-section py-16 relative overflow-hidden  bg-section-alt">
+        <div class="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/3 w-[800px] h-[800px] bg-[var(--primary-color)]/20 rounded-full filter blur-3xl opacity-40"></div>
+        <div class="absolute top-0 right-0 translate-x-1/2 -translate-y-1/3 w-[800px] h-[800px] bg-[var(--primary-color)]/20 rounded-full filter blur-3xl opacity-40"></div>
+
+        <div class="container mx-auto px-6 text-left md:text-center relative z-10">
+            <div data-animate="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold">Qué <span class="text-[var(--primary-color)]">Hacemos</span></h2>
+                <p class="mt-6 text-gray-400 max-w-4xl md:mx-auto">
+                    Ofrecemos una wallet exclusiva para <span class="text-gray-200 font-semibold">arbitrajistas profesionales</span> que combina <span class="text-gray-200 font-semibold">operativa multi-moneda</span>, <span class="text-gray-200 font-semibold">cumplimiento regulatorio avanzado</span>, <span class="text-gray-200 font-semibold">respaldo bancario institucional</span> e <span class="text-gray-200 font-semibold">integración tecnológica</span> con las plataformas de trading y arbitraje más usadas.
+                </p>
+            </div>
+            
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <div class="bg-black border border-[var(--primary-color)] rounded-xl p-4 text-left flex flex-col" data-animate="fade-up" style="transition-delay: 100ms;">
+                    <div class="flex-shrink-0 my-4 flex items-center justify-center h-40 rounded-lg bg-gray-900/50 overflow-hidden relative">
+                        <img src="./assets/images/que_hacemos/1_1.png" alt="Recepción y envío de fondos" class="absolute inset-0 w-full h-full object-cover">
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-lg font-bold">Recepción y envío de fondos en pesos argentinos y monedas extranjeras.</h3>
+                    </div>
+                </div>
+
+                <div class="bg-black border border-[var(--primary-color)] rounded-xl p-4 text-left flex flex-col" data-animate="fade-up" style="transition-delay: 200ms;">
+                    <div class="flex-shrink-0 my-4 flex items-center justify-center h-40 rounded-lg bg-gray-900/50 overflow-hidden relative">
+                        <img src="./assets/images/que_hacemos/2.png" alt="Onboarding y validación de identidad" class="absolute inset-0 w-full h-full object-cover">
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-lg font-bold">Onboarding con procesos avanzados de validación de identidad y origen de fondos.</h3>
+                    </div>
+                </div>
+
+                <div class="bg-black border border-[var(--primary-color)] rounded-xl p-4 text-left flex flex-col" data-animate="fade-up" style="transition-delay: 300ms;">
+                    <div class="flex-shrink-0 my-4 flex items-center justify-center h-40 rounded-lg bg-gray-900/50 overflow-hidden relative">
+                        <img src="./assets/images/que_hacemos/3.png" alt="Acceso a cuentas en bancos sponsors" class="absolute inset-0 w-full h-full object-cover">
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-lg font-bold">Acceso a cuentas en bancos sponsors que brindan respaldo institucional.</h3>
+                    </div>
+                </div>
+
+                <div class="bg-black border border-[var(--primary-color)] rounded-xl p-4 text-left flex flex-col" data-animate="fade-up" style="transition-delay: 400ms;">
+                    <div class="flex-shrink-0 my-4 flex items-center justify-center h-40 rounded-lg bg-gray-900/50 overflow-hidden relative">
+                        <img src="./assets/images/que_hacemos/4.png" alt="Integración tecnológica" class="absolute inset-0 w-full h-full object-cover">
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-lg font-bold">Integración tecnológica con plataformas de trading y arbitraje.</h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="ventajas" class="scroll-section py-16 overflow-hidden ">
+        <div class="container mx-auto px-6">
+            <div class="text-left md:text-center mb-16" data-animate="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold">Por qué conviene <span class="text-[var(--primary-color)]">operar con nosotros</span></h2>
+                <p class="mt-4 text-gray-400 max-w-3xl md:mx-auto">Nuestra plataforma está diseñada desde cero para el <span class="text-gray-200 font-semibold">arbitrajista profesional</span>, enfocada en la <span class="text-gray-200 font-semibold">seguridad, el cumplimiento y la escalabilidad.</span></p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+                <div class="flex items-start space-x-4" data-animate="fade-up" style="transition-delay: 100ms;">
+                    <div class="flex-shrink-0 bg-gray-800/50 p-3 rounded-full">
+                        <i class="fas fa-user-check text-[var(--primary-color)] text-xl w-6 text-center"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-100">Onboarding específico para arbitrajistas</h3>
+                        <p class="mt-1 text-gray-400">Entendemos el negocio y su lógica de flujos.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4" data-animate="fade-up" style="transition-delay: 200ms;">
+                    <div class="flex-shrink-0 bg-gray-800/50 p-3 rounded-full">
+                        <i class="fas fa-file-invoice-dollar text-[var(--primary-color)] text-xl w-6 text-center"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-100">Validación y certificación rigurosa</h3>
+                        <p class="mt-1 text-gray-400">Validación del origen de fondos y certificación contable de operaciones.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4" data-animate="fade-up" style="transition-delay: 300ms;">
+                    <div class="flex-shrink-0 bg-gray-800/50 p-3 rounded-full">
+                        <i class="fas fa-university text-[var(--primary-color)] text-xl w-6 text-center"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-100">Acceso a instituciones financieras</h3>
+                        <p class="mt-1 text-gray-400">Contamos con el respaldo de entidades que respaldan la operatoria.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4" data-animate="fade-up" style="transition-delay: 400ms;">
+                    <div class="flex-shrink-0 bg-gray-800/50 p-3 rounded-full">
+                        <i class="fas fa-shield-alt text-[var(--primary-color)] text-xl w-6 text-center"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-100">Seguridad de nivel bancario</h3>
+                        <p class="mt-1 text-gray-400">Plataforma construida con los más altos estándares de seguridad.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4" data-animate="fade-up" style="transition-delay: 500ms;">
+                    <div class="flex-shrink-0 bg-gray-800/50 p-3 rounded-full">
+                        <i class="fas fa-globe-americas text-[var(--primary-color)] text-xl w-6 text-center"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-100">Escalabilidad regional</h3>
+                        <p class="mt-1 text-gray-400">Diseñada para crecer con tu operatoria en toda América Latina.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4" data-animate="fade-up" style="transition-delay: 600ms;">
+                    <div class="flex-shrink-0 bg-gray-800/50 p-3 rounded-full">
+                        <i class="fas fa-gavel text-[var(--primary-color)] text-xl w-6 text-center"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-100">Soporte legal y de compliance</h3>
+                        <p class="mt-1 text-gray-400">Acompañamiento continuo para que operes con tranquilidad.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-20 text-center" data-animate="fade-up">
+                <a href="#contacto" class="btn btn-primary inline-flex items-center space-x-2 text-base md:text-lg font-semibold text-white px-8 py-3 rounded-full">
+                    <span>Solicitá una demostración</span>
+                    <i class="fas fa-arrow-right arrow-icon"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="caracteristicas" class="scroll-section py-16 relative overflow-hidden  bg-section-alt">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div class="block relative h-64 md:h-80 rounded-lg overflow-hidden" data-animate="fade-in">
+                    <video class="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover -translate-x-1/2 -translate-y-1/2" autoplay loop muted playsinline>
+                        <source src="./assets/videos/video_3.mp4?v=1.013" type="video/mp4">
+                        Tu navegador no soporta la etiqueta de video.
+                    </video>
+                </div>
+                <div data-animate="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8">Características <span class="text-[var(--primary-color)]">principales</span></h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-5">
+                            <div class="flex-shrink-0 text-[var(--primary-color)] mt-1"><i class="fas fa-check-circle fa-lg"></i></div>
+                            <p class="text-gray-300 text-base md:text-lg">KYC/KYB avanzado con revisión documental y tecnológica.</p>
+                        </div>
+                        <div class="flex items-start space-x-5">
+                            <div class="flex-shrink-0 text-[var(--primary-color)] mt-1"><i class="fas fa-check-circle fa-lg"></i></div>
+                            <p class="text-gray-300 text-base md:text-lg">Validación del origen y destino de los fondos con certificación externa.</p>
+                        </div>
+                        <div class="flex items-start space-x-5">
+                            <div class="flex-shrink-0 text-[var(--primary-color)] mt-1"><i class="fas fa-check-circle fa-lg"></i></div>
+                            <p class="text-gray-300 text-base md:text-lg">Seguridad tecnológica de nivel bancario.</p>
+                        </div>
+                        <div class="flex items-start space-x-5">
+                            <div class="flex-shrink-0 text-[var(--primary-color)] mt-1"><i class="fas fa-check-circle fa-lg"></i></div>
+                            <p class="text-gray-300 text-base md:text-lg">Plataforma escalable y modular.</p>
+                        </div>
+                        <div class="flex items-start space-x-5">
+                            <div class="flex-shrink-0 text-[var(--primary-color)] mt-1"><i class="fas fa-check-circle fa-lg"></i></div>
+                            <p class="text-gray-300 text-base md:text-lg">Atención personalizada con account managers especializados en arbitraje.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="workflow" class="scroll-section py-16 overflow-hidden ">
+        <div class="container mx-auto px-6 text-left md:text-center">
+            <div data-animate="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold">Cómo <span class="text-[var(--primary-color)]">funciona</span> (Workflow)</h2>
+                <p class="mt-4 text-gray-400 max-w-2xl md:mx-auto">Nuestro proceso está diseñado para ser ágil, seguro y transparente en cada una de sus etapas.</p>
+            </div>
+            
+            <div class="mt-20">
+                <div class="relative">
+                    <div class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-gray-700" data-animate="fade-in"></div>
+                    
+                    <div class="relative grid grid-cols-1 md:grid-cols-5 gap-y-16 md:gap-y-0">
+                        <div class="flex flex-col items-center text-center px-4" data-animate="fade-up" style="transition-delay: 100ms;">
+                            <div class="bg-gray-900/90 border-2 border-[var(--primary-color)] rounded-full w-24 h-24 flex items-center justify-center relative z-10 shadow-lg shadow-green-500/20">
+                                <i class="fas fa-paper-plane text-3xl text-[var(--primary-color)]"></i>
+                            </div>
+                            <h3 class="mt-6 font-bold text-lg">1. Solicitud de acceso</h3>
+                            <p class="mt-2 text-gray-400 text-sm">Inicia tu postulación a nuestra plataforma.</p>
+                        </div>
+                        
+                        <div class="flex flex-col items-center text-center px-4" data-animate="fade-up" style="transition-delay: 200ms;">
+                            <div class="bg-gray-900/90 border-2 border-[var(--primary-color)] rounded-full w-24 h-24 flex items-center justify-center relative z-10 shadow-lg shadow-green-500/20">
+                                <i class="fas fa-id-card-alt text-3xl text-[var(--primary-color)]"></i>
+                            </div>
+                            <h3 class="mt-6 font-bold text-lg">2. Onboarding y Validación</h3>
+                            <p class="mt-2 text-gray-400 text-sm">Proceso digital KYC/KYB y validación de origen de fondos.</p>
+                        </div>
+                        
+                        <div class="flex flex-col items-center text-center px-4" data-animate="fade-up" style="transition-delay: 300ms;">
+                            <div class="bg-gray-900/90 border-2 border-[var(--primary-color)] rounded-full w-24 h-24 flex items-center justify-center relative z-10 shadow-lg shadow-green-500/20">
+                                <i class="fas fa-wallet text-3xl text-[var(--primary-color)]"></i>
+                            </div>
+                            <h3 class="mt-6 font-bold text-lg">3. Apertura de cuenta</h3>
+                            <p class="mt-2 text-gray-400 text-sm">Habilitamos tu cuenta operativa multidivisa.</p>
+                        </div>
+                        
+                        <div class="flex flex-col items-center text-center px-4" data-animate="fade-up" style="transition-delay: 400ms;">
+                            <div class="bg-gray-900/90 border-2 border-[var(--primary-color)] rounded-full w-24 h-24 flex items-center justify-center relative z-10 shadow-lg shadow-green-500/20">
+                                <i class="fas fa-chart-line text-3xl text-[var(--primary-color)]"></i>
+                            </div>
+                            <h3 class="mt-6 font-bold text-lg">4. Inicio de operaciones</h3>
+                            <p class="mt-2 text-gray-400 text-sm">Comienza a operar con respaldo y seguridad.</p>
+                        </div>
+                        
+                        <div class="flex flex-col items-center text-center px-4" data-animate="fade-up" style="transition-delay: 500ms;">
+                            <div class="bg-gray-900/90 border-2 border-[var(--primary-color)] rounded-full w-24 h-24 flex items-center justify-center relative z-10 shadow-lg shadow-green-500/20">
+                                <i class="fas fa-tasks text-3xl text-[var(--primary-color)]"></i>
+                            </div>
+                            <h3 class="mt-6 font-bold text-lg">5. Monitoreo continuo</h3>
+                            <p class="mt-2 text-gray-400 text-sm">Monitoreo continuo de compliance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="compliance" class="scroll-section py-16 overflow-hidden  bg-section-alt">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div data-animate="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold">Compli<span class="text-[var(--primary-color)]">ance</span></h2>
+                    <p class="mt-6 text-gray-400">
+                        La esencia de Arbitrium es el <span class="text-gray-200 font-semibold">cumplimiento regulatorio</span>. Diseñamos procesos alineados con las <span class="text-gray-200 font-semibold">normativas del BCRA y UIF en Argentina</span>, y compatibles con <span class="text-gray-200 font-semibold">marcos regulatorios internacionales.</span>
+                    </p>
+                    <p class="mt-4 text-gray-400">
+                        Cada cliente arbitrajista y cada contraparte pasa por un proceso de <span class="text-gray-200 font-semibold">KYC/KYB exhaustivo</span>, asegurando que los fondos tengan <span class="text-gray-200 font-semibold">trazabilidad y validez contable.</span>
+                    </p>
+                     <p class="mt-4 text-gray-400">
+                        Esto permite <span class="text-gray-200 font-semibold">operar con respaldo</span>, generando confianza frente a clientes, contrapartes y bancos sponsors.
+                    </p>
+                </div>
+                <div class="flex justify-center items-center" data-animate="fade-in">
+                    <canvas id="compliance-canvas" class="icon-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="roadmap" class="scroll-section py-16 overflow-hidden ">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div data-animate="fade-up" class="md:order-2">
+                    <h2 class="text-3xl md:text-4xl font-bold">Roadmap – <span class="text-[var(--primary-color)]">FIAT y Cripto</span></h2>
+                    <p class="mt-6 text-gray-400">
+                        Si bien en esta primera etapa Arbitrium se lanza en Argentina exclusivamente para operar en Pesos Argentinos (ARS), nuestro roadmap contempla la <span class="text-gray-200 font-semibold">integración progresiva de monedas FIAT</span> de los principales países de América, así como la <span class="text-gray-200 font-semibold">incorporación de criptoactivos estratégicos.</span>
+                    </p>
+                     <p class="mt-4 text-gray-400">
+                        Este plan de expansión permitirá a los arbitrajistas acceder a una <span class="text-gray-200 font-semibold">plataforma única que centralice operaciones</span> en monedas locales y cripto, ofreciendo <span class="text-gray-200 font-semibold">mayor liquidez, eficiencia y oportunidades</span> de arbitraje regional e internacional.
+                    </p>
+                </div>
+                <div class="flex justify-center items-center md:order-1" data-animate="fade-in">
+                    <canvas id="roadmap-canvas" class="icon-canvas"></canvas>
+                </div>
+            </div>
+            <div class="mt-16 text-center" data-animate="fade-up">
+                <a href="#contacto" class="btn btn-primary inline-flex items-center space-x-2 text-base md:text-lg font-semibold text-white px-8 py-3 rounded-full">
+                    <span>Sumate a la nueva era del arbitraje</span>
+                    <i class="fas fa-arrow-right arrow-icon"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="scroll-section py-16 overflow-hidden  bg-section-alt">
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-100">Validación y certificación rigurosa</h3>
+                        <p class="mt-1 text-gray-400">Validación del origen de fondos y certificación contable de operaciones.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4" data-animate="fade-up" style="transition-delay: 300ms;">
+                    <div class="flex-shrink-0 bg-gray-800/50 p-3 rounded-full">
+                        <i class="fas fa-university text-[var(--primary-color)] text-xl w-6 text-center"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-100">Acceso a instituciones financieras</h3>
+                        <p class="mt-1 text-gray-400">Contamos con el respaldo de entidades que respaldan la operatoria.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4" data-animate="fade-up" style="transition-delay: 400ms;">
+                    <div class="flex-shrink-0 bg-gray-800/50 p-3 rounded-full">
+                        <i class="fas fa-shield-alt text-[var(--primary-color)] text-xl w-6 text-center"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-100">Seguridad de nivel bancario</h3>
+                        <p class="mt-1 text-gray-400">Plataforma construida con los más altos estándares de seguridad.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4" data-animate="fade-up" style="transition-delay: 500ms;">
+                    <div class="flex-shrink-0 bg-gray-800/50 p-3 rounded-full">
+                        <i class="fas fa-globe-americas text-[var(--primary-color)] text-xl w-6 text-center"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-100">Escalabilidad regional</h3>
+                        <p class="mt-1 text-gray-400">Diseñada para crecer con tu operatoria en toda América Latina.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4" data-animate="fade-up" style="transition-delay: 600ms;">
+                    <div class="flex-shrink-0 bg-gray-800/50 p-3 rounded-full">
+                        <i class="fas fa-gavel text-[var(--primary-color)] text-xl w-6 text-center"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-100">Soporte legal y de compliance</h3>
+                        <p class="mt-1 text-gray-400">Acompañamiento continuo para que operes con tranquilidad.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-20 text-center" data-animate="fade-up">
+                <a href="#contacto" class="btn btn-primary inline-flex items-center space-x-2 text-base md:text-lg font-semibold text-white px-8 py-3 rounded-full">
+                    <span>Solicitá una demostración</span>
+                    <i class="fas fa-arrow-right arrow-icon"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="caracteristicas" class="scroll-section py-16 relative overflow-hidden  bg-section-alt">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div class="block relative h-64 md:h-80 rounded-lg overflow-hidden" data-animate="fade-in">
+                    <video class="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover -translate-x-1/2 -translate-y-1/2" autoplay loop muted playsinline>
+                        <source src="./assets/videos/video_3.mp4?v=1.013" type="video/mp4">
+                        Tu navegador no soporta la etiqueta de video.
+                    </video>
+                </div>
+                <div data-animate="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8">Características <span class="text-[var(--primary-color)]">principales</span></h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-5">
+                            <div class="flex-shrink-0 text-[var(--primary-color)] mt-1"><i class="fas fa-check-circle fa-lg"></i></div>
+                            <p class="text-gray-300 text-base md:text-lg">KYC/KYB avanzado con revisión documental y tecnológica.</p>
+                        </div>
+                        <div class="flex items-start space-x-5">
+                            <div class="flex-shrink-0 text-[var(--primary-color)] mt-1"><i class="fas fa-check-circle fa-lg"></i></div>
+                            <p class="text-gray-300 text-base md:text-lg">Validación del origen y destino de los fondos con certificación externa.</p>
+                        </div>
+                        <div class="flex items-start space-x-5">
+                            <div class="flex-shrink-0 text-[var(--primary-color)] mt-1"><i class="fas fa-check-circle fa-lg"></i></div>
+                            <p class="text-gray-300 text-base md:text-lg">Seguridad tecnológica de nivel bancario.</p>
+                        </div>
+                        <div class="flex items-start space-x-5">
+                            <div class="flex-shrink-0 text-[var(--primary-color)] mt-1"><i class="fas fa-check-circle fa-lg"></i></div>
+                            <p class="text-gray-300 text-base md:text-lg">Plataforma escalable y modular.</p>
+                        </div>
+                        <div class="flex items-start space-x-5">
+                            <div class="flex-shrink-0 text-[var(--primary-color)] mt-1"><i class="fas fa-check-circle fa-lg"></i></div>
+                            <p class="text-gray-300 text-base md:text-lg">Atención personalizada con account managers especializados en arbitraje.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="workflow" class="scroll-section py-16 overflow-hidden ">
+        <div class="container mx-auto px-6 text-left md:text-center">
+            <div data-animate="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold">Cómo <span class="text-[var(--primary-color)]">funciona</span> (Workflow)</h2>
+                <p class="mt-4 text-gray-400 max-w-2xl md:mx-auto">Nuestro proceso está diseñado para ser ágil, seguro y transparente en cada una de sus etapas.</p>
+            </div>
+            
+            <div class="mt-20">
+                <div class="relative">
+                    <div class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-gray-700" data-animate="fade-in"></div>
+                    
+                    <div class="relative grid grid-cols-1 md:grid-cols-5 gap-y-16 md:gap-y-0">
+                        <div class="flex flex-col items-center text-center px-4" data-animate="fade-up" style="transition-delay: 100ms;">
+                            <div class="bg-gray-900/90 border-2 border-[var(--primary-color)] rounded-full w-24 h-24 flex items-center justify-center relative z-10 shadow-lg shadow-green-500/20">
+                                <i class="fas fa-paper-plane text-3xl text-[var(--primary-color)]"></i>
+                            </div>
+                            <h3 class="mt-6 font-bold text-lg">1. Solicitud de acceso</h3>
+                            <p class="mt-2 text-gray-400 text-sm">Inicia tu postulación a nuestra plataforma.</p>
+                        </div>
+                        
+                        <div class="flex flex-col items-center text-center px-4" data-animate="fade-up" style="transition-delay: 200ms;">
+                            <div class="bg-gray-900/90 border-2 border-[var(--primary-color)] rounded-full w-24 h-24 flex items-center justify-center relative z-10 shadow-lg shadow-green-500/20">
+                                <i class="fas fa-id-card-alt text-3xl text-[var(--primary-color)]"></i>
+                            </div>
+                            <h3 class="mt-6 font-bold text-lg">2. Onboarding y Validación</h3>
+                            <p class="mt-2 text-gray-400 text-sm">Proceso digital KYC/KYB y validación de origen de fondos.</p>
+                        </div>
+                        
+                        <div class="flex flex-col items-center text-center px-4" data-animate="fade-up" style="transition-delay: 300ms;">
+                            <div class="bg-gray-900/90 border-2 border-[var(--primary-color)] rounded-full w-24 h-24 flex items-center justify-center relative z-10 shadow-lg shadow-green-500/20">
+                                <i class="fas fa-wallet text-3xl text-[var(--primary-color)]"></i>
+                            </div>
+                            <h3 class="mt-6 font-bold text-lg">3. Apertura de cuenta</h3>
+                            <p class="mt-2 text-gray-400 text-sm">Habilitamos tu cuenta operativa multidivisa.</p>
+                        </div>
+                        
+                        <div class="flex flex-col items-center text-center px-4" data-animate="fade-up" style="transition-delay: 400ms;">
+                            <div class="bg-gray-900/90 border-2 border-[var(--primary-color)] rounded-full w-24 h-24 flex items-center justify-center relative z-10 shadow-lg shadow-green-500/20">
+                                <i class="fas fa-chart-line text-3xl text-[var(--primary-color)]"></i>
+                            </div>
+                            <h3 class="mt-6 font-bold text-lg">4. Inicio de operaciones</h3>
+                            <p class="mt-2 text-gray-400 text-sm">Comienza a operar con respaldo y seguridad.</p>
+                        </div>
+                        
+                        <div class="flex flex-col items-center text-center px-4" data-animate="fade-up" style="transition-delay: 500ms;">
+                            <div class="bg-gray-900/90 border-2 border-[var(--primary-color)] rounded-full w-24 h-24 flex items-center justify-center relative z-10 shadow-lg shadow-green-500/20">
+                                <i class="fas fa-tasks text-3xl text-[var(--primary-color)]"></i>
+                            </div>
+                            <h3 class="mt-6 font-bold text-lg">5. Monitoreo continuo</h3>
+                            <p class="mt-2 text-gray-400 text-sm">Monitoreo continuo de compliance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="compliance" class="scroll-section py-16 overflow-hidden  bg-section-alt">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div data-animate="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold">Compli<span class="text-[var(--primary-color)]">ance</span></h2>
+                    <p class="mt-6 text-gray-400">
+                        La esencia de Arbitrium es el <span class="text-gray-200 font-semibold">cumplimiento regulatorio</span>. Diseñamos procesos alineados con las <span class="text-gray-200 font-semibold">normativas del BCRA y UIF en Argentina</span>, y compatibles con <span class="text-gray-200 font-semibold">marcos regulatorios internacionales.</span>
+                    </p>
+                    <p class="mt-4 text-gray-400">
+                        Cada cliente arbitrajista y cada contraparte pasa por un proceso de <span class="text-gray-200 font-semibold">KYC/KYB exhaustivo</span>, asegurando que los fondos tengan <span class="text-gray-200 font-semibold">trazabilidad y validez contable.</span>
+                    </p>
+                     <p class="mt-4 text-gray-400">
+                        Esto permite <span class="text-gray-200 font-semibold">operar con respaldo</span>, generando confianza frente a clientes, contrapartes y bancos sponsors.
+                    </p>
+                </div>
+                <div class="flex justify-center items-center" data-animate="fade-in">
+                    <canvas id="compliance-canvas" class="icon-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="roadmap" class="scroll-section py-16 overflow-hidden ">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div data-animate="fade-up" class="md:order-2">
+                    <h2 class="text-3xl md:text-4xl font-bold">Roadmap – <span class="text-[var(--primary-color)]">FIAT y Cripto</span></h2>
+                    <p class="mt-6 text-gray-400">
+                        Si bien en esta primera etapa Arbitrium se lanza en Argentina exclusivamente para operar en Pesos Argentinos (ARS), nuestro roadmap contempla la <span class="text-gray-200 font-semibold">integración progresiva de monedas FIAT</span> de los principales países de América, así como la <span class="text-gray-200 font-semibold">incorporación de criptoactivos estratégicos.</span>
+                    </p>
+                     <p class="mt-4 text-gray-400">
+                        Este plan de expansión permitirá a los arbitrajistas acceder a una <span class="text-gray-200 font-semibold">plataforma única que centralice operaciones</span> en monedas locales y cripto, ofreciendo <span class="text-gray-200 font-semibold">mayor liquidez, eficiencia y oportunidades</span> de arbitraje regional e internacional.
+                    </p>
+                </div>
+                <div class="flex justify-center items-center md:order-1" data-animate="fade-in">
+                    <canvas id="roadmap-canvas" class="icon-canvas"></canvas>
+                </div>
+            </div>
+            <div class="mt-16 text-center" data-animate="fade-up">
+                <a href="#contacto" class="btn btn-primary inline-flex items-center space-x-2 text-base md:text-lg font-semibold text-white px-8 py-3 rounded-full">
+                    <span>Sumate a la nueva era del arbitraje</span>
+                    <i class="fas fa-arrow-right arrow-icon"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="scroll-section py-16 overflow-hidden  bg-section-alt">
+        <div class="container mx-auto px-6">
+            <div class="text-left md:text-center" data-animate="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold">Conta<span class="text-[var(--primary-color)]">cto</span></h2>
+                <p class="mt-4 text-gray-400 max-w-2xl md:mx-auto">Unite a la primera plataforma pensada para arbitrajistas profesionales.</p>
+            </div>
+            <div class="max-w-3xl mx-auto mt-12" data-animate="fade-up" style="transition-delay: 200ms;">
+                <form id="contact-form" class="space-y-6">
+                    <input type="hidden" name="_subject" value="Nuevo contacto desde web Arbitrium">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="text" name="_honey" style="display:none">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Nombre y apellido</label>
+                            <input type="text" name="name" id="name" autocomplete="name" required class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]">
+                        </div>
+                        <div>
+                            <label for="company" class="block text-sm font-medium text-gray-300 mb-2">Empresa / Actividad</label>
+                            <input type="text" name="company" id="company" autocomplete="organization" class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                            <input type="email" name="email" id="email" autocomplete="email" required class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-300 mb-2">Teléfono</label>
+                            <input type="tel" name="phone" id="phone" autocomplete="tel" class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Mensaje</label>
+                        <textarea name="message" id="message" rows="4" class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" id="submit-btn" class="btn btn-primary text-base lg:text-xl font-semibold text-white px-10 py-3 rounded-full flex items-center space-x-2 w-full sm:w-auto justify-center mx-auto">
+                            <span>Enviar Mensaje</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== START: Footer ========== -->
+    <footer class="bg-custom-black border-t border-gray-800/50 pt-12 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+                <!-- Column 1: Logo and About -->
+                <div>
+                    <div class="flex justify-center md:justify-start">
+                        <a href="#inicio">
+                            <picture>
+                                <source media="(max-width: 767px)" srcset="./assets/images/logo_mobile.svg?v=1.013">
+                                <img src="./assets/images/logo.svg?v=1.013" alt="Logo de Arbitrium" class="h-12">
+                            </picture>
+                        </a>
+                    </div>
+                    <p class="mt-4 text-gray-400 text-sm">
+                        La primera plataforma concebida exclusivamente para arbitrajistas profesionales.
+                    </p>
+                </div>
+                
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h3 class="font-bold text-white tracking-wider">Enlaces</h3>
+                    <nav class="mt-4 space-y-2">
+                        <a href="#quienes-somos" class="block text-gray-400 hover:text-[var(--primary-color)] transition text-sm">Quiénes somos</a>
+                        <a href="#que-hacemos" class="block text-gray-400 hover:text-[var(--primary-color)] transition text-sm">Qué hacemos</a>
+                        <a href="#caracteristicas" class="block text-gray-400 hover:text-[var(--primary-color)] transition text-sm">Características</a>
+                    </nav>
+                </div>
+
+                <!-- Column 3: Contact Info -->
+                <div>
+                    <h3 class="font-bold text-white tracking-wider">Contacto</h3>
+                    <div class="mt-4 space-y-3 text-gray-400 text-sm">
+                       <p class="flex items-center justify-center md:justify-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-[var(--primary-color)]"></i>
+                            <span>Ciudad de Buenos Aires, Argentina</span>
+                        </p>
+                        <p class="flex items-center justify-center md:justify-start space-x-3">
+                            <i class="fas fa-envelope text-[var(--primary-color)]"></i>
+                            <a href="/cdn-cgi/l/email-protection#680b07061c090b1c0728091a0a011c1a011d05460b070546091a" class="hover:text-[var(--primary-color)] transition"><span class="__cf_email__" data-cfemail="583b37362c393b2c3718392a3a312c2a312d35763b373576392a">[email&#160;protected]</span></a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="mt-16 pt-8 border-t border-gray-800/50 text-center text-gray-500 text-sm">
+                 <p>&copy; <span id="footer-year"></span> Arbitrium. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <!-- <a href="https://wa.me/5491157215048" target="_blank" title="Contactar por WhatsApp" class="fixed bottom-6 right-6 bg-[#25D366] w-16 h-16 rounded-full flex items-center justify-center text-white shadow-lg transform hover:scale-110 transition-transform duration-300 z-50">
+        <i class="fab fa-whatsapp text-4xl"></i>
+    </a> -->
+
+    <!-- Mobile Menu & Backdrop -->
+    <div id="menu-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden"></div>
+    <div id="mobile-menu" class="fixed top-0 right-0 h-full w-full max-w-xs bg-custom-black shadow-lg p-6 z-50 transform translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="flex justify-end mb-8">
+            <button id="close-btn" class="text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <nav class="flex flex-col space-y-6 text-base">
+            <a href="#inicio" class="nav-link text-gray-300">Inicio</a>
+            <a href="#quienes-somos" class="nav-link text-gray-300">Quiénes somos</a>
+            <a href="#que-hacemos" class="nav-link text-gray-300">Qué hacemos</a>
+            <a href="#ventajas" class="nav-link text-gray-300">Por qué nosotros</a>
+            <a href="#caracteristicas" class="nav-link text-gray-300">Características</a>
+            <a href="#workflow" class="nav-link text-gray-300">Cómo funciona</a>
+            <a href="#contacto" class="mt-4 bg-[var(--primary-color)] text-white text-base font-semibold px-5 py-3 rounded-full hover:bg-[#2e9a7e] transition text-center">Solicitar acceso</a>
+        </nav>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mainHeader = document.querySelector('header');
+            const headerLogo = document.getElementById('header-logo');
+            const quienesSomosSection = document.getElementById('quienes-somos');
+
+            if (mainHeader && headerLogo) {
+                let headerHeight = mainHeader.offsetHeight;
+
+                const handleScrollAndResize = () => {
+                    const scrollPosition = window.scrollY;
+                    headerHeight = mainHeader.offsetHeight;
+
+                    // Lógica de la barra de navegación
+                    if (scrollPosition > 10) {
+                        if (!mainHeader.classList.contains('navbar-fixed')) {
+                            mainHeader.classList.add('navbar-fixed');
+                            document.body.style.paddingTop = `${headerHeight}px`;
+                        }
+                    } else {
+                        if (mainHeader.classList.contains('navbar-fixed')) {
+                            mainHeader.classList.remove('navbar-fixed');
+                            document.body.style.paddingTop = '0';
+                        }
+                    }
+
+                    // Lógica de visibilidad para "Quiénes somos"
+                    if (quienesSomosSection) {
+                        if (scrollPosition > 50) { // Un pequeño umbral para evitar parpadeos
+                            quienesSomosSection.classList.add('is-visible');
+                        } else {
+                            quienesSomosSection.classList.remove('is-visible');
+                        }
+                    }
+                };
+                
+                handleScrollAndResize();
+                window.addEventListener('scroll', handleScrollAndResize);
+                window.addEventListener('resize', handleScrollAndResize);
+            }
+
+            const canvas = document.getElementById('wave-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let time = 0;
+            const waveConfig = Array.from({ length: 10 }, () => ({
+                amplitude: 20 + Math.random() * 60,
+                frequency: 0.005 + Math.random() * 0.015,
+                speed: (Math.random() - 0.5) * 0.4,
+                yOffset: 0.4 + Math.random() * 0.2,
+                color: `rgba(58, 183, 149, ${0.15 + Math.random() * 0.7})`
+            }));
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                const heroElement = document.getElementById('inicio');
+                height = canvas.height = heroElement ? heroElement.offsetHeight : window.innerHeight;
+            }
+
+            function drawWave(config) {
+                ctx.beginPath();
+                const startX = -50;
+                const startAngle = startX * config.frequency + time * config.speed;
+                const startY = height * config.yOffset + Math.sin(startAngle) * config.amplitude;
+                ctx.moveTo(startX, startY);
+                for (let x = startX + 1; x < width; x++) {
+                    const angle = x * config.frequency + time * config.speed;
+                    const y = height * config.yOffset + Math.sin(angle) * config.amplitude;
+                    ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = config.color;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.closePath();
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                time += 0.2;
+                waveConfig.forEach(drawWave);
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            animate();
+
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const closeBtn = document.getElementById('close-btn');
+            const menuBackdrop = document.getElementById('menu-backdrop');
+            
+            const openMenu = () => {
+                mobileMenu.classList.remove('translate-x-full');
+                menuBackdrop.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeMenu = () => {
+                mobileMenu.classList.add('translate-x-full');
+                menuBackdrop.classList.add('hidden');
+                document.body.style.overflow = '';
+            };
+
+            menuBtn.addEventListener('click', openMenu);
+            closeBtn.addEventListener('click', closeMenu);
+            menuBackdrop.addEventListener('click', closeMenu);
+            
+            const sections = document.querySelectorAll('.scroll-section');
+            const navLinks = document.querySelectorAll('header nav .nav-link');
+            const desktopHomeLink = document.querySelector('header nav a[href="#inicio"]');
+
+            const activateLinkOnScroll = () => {
+                if (window.innerWidth < 768) {
+                    navLinks.forEach(link => link.classList.remove('nav-active'));
+                    if (desktopHomeLink) desktopHomeLink.classList.add('bg-white/10');
+                    return;
+                }
+
+                let currentSectionId = 'inicio';
+                sections.forEach(section => {
+                    if (window.pageYOffset >= section.offsetTop - 150) {
+                        currentSectionId = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('nav-active');
+                    if (link.getAttribute('href') === `#${currentSectionId}`) {
+                        link.classList.add('nav-active');
+                    }
+                });
+                
+                if (desktopHomeLink) {
+                   desktopHomeLink.classList.toggle('bg-white/10', !desktopHomeLink.classList.contains('nav-active'));
+                }
+            };
+
+            window.addEventListener('scroll', activateLinkOnScroll);
+            window.addEventListener('resize', activateLinkOnScroll);
+            activateLinkOnScroll();
+
+            document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+            const animatedElements = document.querySelectorAll('[data-animate]');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            animatedElements.forEach(el => observer.observe(el));
+
+
+            function create3DScene(canvas, createObjectFn, particleCount) {
+                if (!canvas) return;
+
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+                camera.position.z = 5;
+
+                const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+                renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+                renderer.setPixelRatio(window.devicePixelRatio);
+
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+                scene.add(ambientLight);
+                const pointLight = new THREE.PointLight(0xffffff, 1);
+                pointLight.position.set(5, 10, 5);
+                scene.add(pointLight);
+
+                const object = createObjectFn();
+                scene.add(object);
+                
+                const particlesGeometry = new THREE.BufferGeometry();
+                const particlesCount = particleCount;
+                const positions = new Float32Array(particlesCount * 3);
+                const radius = 7.5;
+
+                for (let i = 0; i < particlesCount; i++) {
+                    const i3 = i * 3;
+                    const phi = Math.acos(2 * Math.random() - 1);
+                    const theta = Math.random() * 2 * Math.PI;
+                    const r = Math.cbrt(Math.random()) * radius;
+                    
+                    positions[i3] = r * Math.sin(phi) * Math.cos(theta);
+                    positions[i3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+                    positions[i3 + 2] = r * Math.cos(phi);
+                }
+                particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+
+                const particlesMaterial = new THREE.PointsMaterial({
+                    size: 0.02,
+                    color: 0x3AB795,
+                    transparent: true,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                });
+                const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+                scene.add(particles);
+
+                let mouseX = 0, mouseY = 0;
+                let isMouseDown = false;
+                
+                canvas.addEventListener('mousedown', () => { isMouseDown = true; canvas.style.cursor = 'grabbing'; });
+                canvas.addEventListener('mouseup', () => { isMouseDown = false; canvas.style.cursor = 'grab'; });
+                canvas.addEventListener('mouseleave', () => { isMouseDown = false; canvas.style.cursor = 'grab'; });
+                canvas.addEventListener('mousemove', (event) => {
+                    if (isMouseDown) {
+                        const rect = canvas.getBoundingClientRect();
+                        mouseX = (event.clientX - rect.left) / rect.width * 2 - 1;
+                        mouseY = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+                    }
+                });
+
+                function animateScene() {
+                    requestAnimationFrame(animateScene);
+                    if (isMouseDown) {
+                        object.rotation.y += mouseX * 0.02;
+                        object.rotation.x += mouseY * 0.02;
+                    } else {
+                        object.rotation.x += 0.003;
+                        object.rotation.y += 0.003;
+                    }
+                    particles.rotation.y += 0.0005;
+
+                    renderer.render(scene, camera);
+                }
+                animateScene();
+            }
+
+            function createBalanceScale() {
+                const group = new THREE.Group();
+                const material = new THREE.MeshPhongMaterial({ color: 0x3AB795, shininess: 90 });
+                const base = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.9, 0.3, 32), material);
+                base.position.y = -2;
+                group.add(base);
+                const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 3.2, 32), material);
+                stand.position.y = -0.3;
+                group.add(stand);
+                const topBar = new THREE.Mesh(new THREE.BoxGeometry(4, 0.2, 0.2), material);
+                topBar.position.y = 1.3;
+                group.add(topBar);
+                const pan1 = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.1, 32), material);
+                pan1.position.set(-1.7, 0.8, 0);
+                group.add(pan1);
+                const pan2 = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.1, 32), material);
+                pan2.position.set(1.7, 0.8, 0);
+                group.add(pan2);
+                return group;
+            }
+
+            function createRoute() {
+                const geometry = new THREE.TorusKnotGeometry(1.5, 0.25, 100, 16, 2, 3);
+                const material = new THREE.MeshPhongMaterial({ color: 0x3AB795, shininess: 90 });
+                return new THREE.Mesh(geometry, material);
+            }
+
+            create3DScene(document.getElementById('compliance-canvas'), createBalanceScale, 250);
+            create3DScene(document.getElementById('roadmap-canvas'), createRoute, 500);
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault(); 
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        if (mobileMenu && !mobileMenu.classList.contains('translate-x-full')) {
+                            closeMenu();
+                        }
+                        
+                        const headerOffset = 100; // Espacio para el header fijo
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // --- AJAX FORM SUBMISSION ---
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    const submitBtn = document.getElementById('submit-btn');
+                    const btnSpan = submitBtn.querySelector('span');
+                    const originalBtnText = btnSpan.textContent;
+
+                    submitBtn.disabled = true;
+                    btnSpan.textContent = 'Enviando...';
+
+                    const formData = new FormData(this);
+
+                    fetch('https://formsubmit.co/ajax/info@arbitrium.com.ar', {
+                        method: 'POST',
+                        body: formData,
+                        headers: { 'Accept': 'application/json' }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            Swal.fire({
+                                title: 'Mensaje Enviado',
+                                text: 'Hemos recibido su mensaje. Nuestro equipo se comunicará con usted a la brevedad.',
+                                icon: 'success',
+                                background: '#050505',
+                                color: '#F5F5F5',
+                                confirmButtonColor: '#3AB795'
+                            });
+                            contactForm.reset();
+                        } else {
+                            Swal.fire({
+                                title: 'Atención',
+                                text: 'Revisa tu correo en info@arbitrium.com.ar para Activar el formulario por única vez.',
+                                icon: 'info',
+                                background: '#050505',
+                                color: '#F5F5F5',
+                                confirmButtonColor: '#3AB795'
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Fetch Error:', error);
+                        Swal.fire({
+                            title: 'Error de Conexión',
+                            text: 'Ocurrió un problema al enviar el formulario. Por favor, inténtalo de nuevo.',
+                            icon: 'error',
+                            background: '#050505',
+                            color: '#F5F5F5',
+                            confirmButtonColor: '#3AB795'
+                        });
+                    })
+                    .finally(() => {
+                         submitBtn.disabled = false;
+                         btnSpan.textContent = originalBtnText;
+                    });
+                });
+            }
+        });
+    </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"b3d5fd7cfd42404cbd184a5da35576d8","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
